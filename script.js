@@ -6,6 +6,10 @@ function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-exp
 menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); menu.focus(); } });
+const waFloat = document.querySelector('#wa-float');
+if (waFloat && /^[1-9]\d{7,14}$/.test(String(config.whatsappNumber || ''))) {
+  waFloat.href = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent('Hi Mfana’s Salon!')}`;
+}
 document.querySelector('#year').textContent = new Date().getFullYear();
 document.querySelector('#address').textContent = config.address || 'Address to be added';
 document.querySelector('#hours').textContent = config.hours || 'Opening hours to be added';
