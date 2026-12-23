@@ -16,8 +16,23 @@ date.addEventListener('focus', () => { date.min = today(); });
 const form = document.querySelector('#booking-form');
 const preview = document.querySelector('#preview');
 form.addEventListener('input', () => { preview.hidden = true; document.querySelector('#status').textContent = ''; });
-document.querySelectorAll('[data-service]').forEach(button => button.addEventListener('click', () => {
-  document.querySelector('#service').value = button.dataset.service;
+const serviceSelect = document.querySelector('#service');
+const serviceButtons = document.querySelectorAll('[data-service]');
+function markService() { serviceButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.service === serviceSelect.value))); }
+markService();
+serviceSelect.addEventListener('change', markService);
+const header = document.querySelector('header');
+function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+onScroll();
+window.addEventListener('scroll', onScroll, {passive: true});
+const mobileBook = document.querySelector('.mobile-book');
+if ('IntersectionObserver' in window && mobileBook) {
+  new IntersectionObserver(entries => entries.forEach(e => mobileBook.classList.toggle('away', e.isIntersecting)), {threshold: 0.15})
+    .observe(document.querySelector('#booking'));
+}
+serviceButtons.forEach(button => button.addEventListener('click', () => {
+  serviceSelect.value = button.dataset.service;
+  markService();
   preview.hidden = true;
   document.querySelector('#booking').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }));
